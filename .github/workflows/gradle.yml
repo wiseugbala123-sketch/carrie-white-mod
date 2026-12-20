@@ -24,17 +24,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Fabric and NeoForge
-        run: gradle :fabric:build :neoforge:build
+   - name: Build Fabric and NeoForge
+  working-directory: ./carrie-white-mod
+  run: gradle :fabric:build :neoforge:build
 
       - name: Upload Fabric JAR
         uses: actions/upload-artifact@v4
         with:
           name: carriemod-fabric
-          path: fabric/build/libs/*.jar
+          path: carrie-white-mod/fabric/build/libs/*.jar
 
       - name: Upload NeoForge JAR
         uses: actions/upload-artifact@v4
         with:
           name: carriemod-neoforge
-          path: neoforge/build/libs/*.jar
+          path: carrie-white-mod/neoforge/build/libs/*.jar
